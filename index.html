@@ -466,13 +466,207 @@ function genRv(l){
     const t2=ab+' · '+br(c)+' = '+fmt(m)+'. Dann '+fmt(a)+' '+(b<0?MINUS:'+')+' '+br(m)+'.';
     return {q:'Berechne: '+fmt(a)+' '+tm(b)+' · '+br(c),unit:'',pre:'',kind:'num',ans:ans,tips:['Rechenregeln: Punkt vor Strich. Rechne zuerst die Malaufgabe.',t2],sol:t2+' Ergebnis: '+fmt(ans)};
   }
-  if(l===1)return pick([A,B])();
-  if(l===2)return pick([C,D,E])();
-  return pick([F,G,H])();
+  function I(){
+    const f=ri(21,89)/10*sign(),S=ri(5,20),x=ri(1,S*10-1)/10,y=round2(S-x);
+    const ans=round2(f*S);
+    const t1='Ausklammern: Der Faktor '+fmt(f)+' kommt in beiden Produkten vor. Schreibe ihn einmal vor eine Klammer.';
+    const t2=fmt(f)+' · ('+fmt(x)+' + '+fmt(y)+') = '+fmt(f)+' · '+S+'.';
+    return {q:'Berechne vorteilhaft: '+fmt(f)+' · '+fmt(x)+' + '+fmt(y)+' · '+br(f),unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(ans)};
+  }
+  function J(){
+    const d=pick([3,4,5,6,8]),n=pick([1,2,3,5,7].filter(function(v){return v%d!==0&&gcd(v,d)===1;})),k=ri(1,4);
+    const y=ri(11,60)/10,x=round2(y+d*k),ans=n*k;
+    const t1='Ausklammern: Der Bruch '+n+'/'+d+' steht in beiden Produkten. Klammere ihn aus und rechne zuerst in der Klammer.';
+    const t2=n+'/'+d+' · ('+fmt(x)+' '+MINUS+' '+fmt(y)+') = '+n+'/'+d+' · '+(d*k)+'. Jetzt kannst du kürzen.';
+    return {q:'Berechne vorteilhaft: '+n+'/'+d+' · '+fmt(x)+' '+MINUS+' '+n+'/'+d+' · '+fmt(y),unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+ans};
+  }
+  function K(){
+    if(Math.random()<.5){
+      const a=ri(110,199),b=a-100,c=ri(10,60),ans=-100+c;
+      const t1='Rechne zuerst die Klammer, wenn sie etwas Rundes ergibt. Das Minus davor gilt für das ganze Ergebnis.';
+      const t2=a+' '+MINUS+' '+b+' = 100. Dann '+MINUS+'100 + '+c+'.';
+      return {q:'Berechne vorteilhaft: '+MINUS+'('+a+' '+MINUS+' '+b+') + '+c,unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(ans)};
+    }
+    const x=ri(100,200),c=ri(10,60),ans=x;
+    const t1='Minusklammerregel: Hinter dem Minus drehen sich alle Vorzeichen in der Klammer um. Danach heben sich Zahlen auf.';
+    const t2=c+' '+MINUS+' ('+MINUS+x+' + '+c+') wird zu '+c+' + '+x+' '+MINUS+' '+c+'. Die '+c+' fällt weg.';
+    return {q:'Berechne vorteilhaft: '+c+' '+MINUS+' ('+MINUS+x+' + '+c+')',unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+x};
+  }
+  function L(){
+    const x=ri(101,189),z=200-x,y=ri(10,60),ans=y-200;
+    const t1='Kommutativgesetz: Das Vorzeichen wandert mit. Suche die beiden Zahlen, die zusammen etwas Rundes ergeben.';
+    const t2=MINUS+x+' '+MINUS+' '+z+' = '+MINUS+'200. Rechne dann '+y+' '+MINUS+' 200.';
+    return {q:'Berechne vorteilhaft: '+MINUS+x+' + '+y+' '+MINUS+' '+z,unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(ans)};
+  }
+  function M(){
+    const pr=pick([[4,25],[5,20],[2,50],[8,125]]),p1=-pr[0],p2=-pr[1],x=ri(2,9),y=ri(2,9)*sign();
+    const ans=p1*p2*x*y;
+    const t1='Zähle die negativen Faktoren und finde das Paar, das zusammen etwas Rundes ergibt. Vertausche die Faktoren.';
+    const t2=br(p1)+' · '+br(p2)+' = '+(pr[0]*pr[1])+'. Dann '+(pr[0]*pr[1])+' · '+x+' · '+br(y)+'.';
+    return {q:'Berechne vorteilhaft: '+br(p1)+' · '+x+' · '+br(p2)+' · '+br(y),unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(ans)};
+  }
+  function N(){
+    const kk=pick([[99,100,-1],[101,100,1],[199,200,-1],[201,200,1],[999,1000,-1],[98,100,-2],[102,100,2]]),a=ri(12,89)*sign(),sg=sign();
+    const k=kk[0],ans=a*k*sg;
+    const t1='Distributivgesetz: Schreibe '+k+' als '+kk[1]+(kk[2]<0?' '+MINUS+' ':' + ')+Math.abs(kk[2])+' und multipliziere jeden Teil einzeln.';
+    const t2=fmt(a)+' · '+kk[1]+' = '+fmt(a*kk[1])+' und '+fmt(a)+' · '+br(kk[2])+' = '+fmt(a*kk[2])+'. Beides zusammen, dann das Vorzeichen von '+(sg<0?MINUS:'')+k+' beachten.';
+    return {q:'Berechne vorteilhaft: '+fmt(a)+' · '+br(sg*k),unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(ans)};
+  }
+  function O(){
+    let a,b,c,d,k=0;
+    do{a=ri(-9,9)||4;b=ri(2,5);c=ri(-8,8)||3;d=ri(-8,8)||2;k++;}while(c+d===0&&k<20);
+    const s2=c+d,ans=a+b*s2*s2;
+    const t1='Reihenfolge: erst die Klammer, dann die Potenz, dann Mal, zuletzt Plus.';
+    const t2='In der Klammer: '+fmt(c)+' '+tm(d)+' = '+fmt(s2)+'. Dann ('+fmt(s2)+')² = '+(s2*s2)+'. Dann '+b+' · '+(s2*s2)+' = '+(b*s2*s2)+'.';
+    return {q:'Berechne: '+fmt(a)+' + '+b+' · ('+fmt(c)+' '+tm(d)+')²',unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(ans)};
+  }
+  if(l===1)return pick([A,B,L])();
+  if(l===2)return pick([C,D,E,K,N])();
+  return pick([F,G,H,I,J,M,O])();
+}
+
+/* ---------- Mathe: rationale Zahlen dividieren ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function frs(n,d){
+  const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d;}
+  return d===1?fmt(n):(n<0?MINUS:'')+Math.abs(n)+'/'+d;
+}
+function fq(n,d){if(d===1)return n<0?'('+MINUS+Math.abs(n)+')':String(n);return n<0?'('+MINUS+Math.abs(n)+'/'+d+')':n+'/'+d;}
+function kw(z){return z<0?MINUS+'1/'+Math.abs(z):'1/'+z;}
+function fmtD(n){return String(Math.round(n*1000)/1000).replace('.',',').replace('-',MINUS);}
+function brD(n){return n<0?'('+fmtD(n)+')':fmtD(n);}
+function genDiv(l){
+  if(l===1){
+    const t=pick(['einfach','einfach','kette','null','fehlt']);
+    if(t==='einfach'){
+      const b=ri(2,12)*sign(),q=ri(2,12)*sign(),a=b*q,same=(a<0)===(b<0);
+      const t1='Teile zuerst die Beträge. Gleiche Vorzeichen ergeben Plus, verschiedene ergeben Minus.';
+      const t2=Math.abs(a)+' : '+Math.abs(b)+' = '+Math.abs(q)+'. '+(same?'Gleiche Vorzeichen, also Plus.':'Verschiedene Vorzeichen, also Minus.');
+      return {q:'Berechne: '+br(a)+' : '+br(b),unit:'',pre:'',kind:'num',ans:q,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(q)};
+    }
+    if(t==='kette'){
+      const b=ri(2,6)*sign(),c=ri(2,6)*sign(),q=ri(2,9),a=q*b*c,negs=(a<0?1:0)+(b<0?1:0)+(c<0?1:0);
+      const ans=q;
+      const t1='Rechne von links nach rechts, Schritt für Schritt. Bei jedem Schritt gilt die Vorzeichenregel.';
+      const t2=fmt(a)+' : '+br(b)+' = '+fmt(a/b)+'. Dann '+fmt(a/b)+' : '+br(c)+'.';
+      return {q:'Berechne: '+fmt(a)+' : '+br(b)+' : '+br(c),unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(ans)};
+    }
+    if(t==='null'){
+      const b=ri(2,15)*sign();
+      return {q:'Berechne: 0 : '+br(b),unit:'',pre:'',kind:'num',ans:0,tips:['Null geteilt durch eine Zahl (nicht 0) ist immer 0.','Egal welches Vorzeichen der Teiler hat: 0 bleibt 0.'],sol:'Null geteilt durch eine Zahl ist 0. Ergebnis: 0'};
+    }
+    const b=ri(2,9)*sign(),q=ri(2,9)*sign(),a=b*q;
+    if(Math.random()<.5){
+      const t1='Mache die Probe mit der Umkehraufgabe: Ergebnis mal Teiler ergibt die gesuchte Zahl.';
+      const t2=br(q)+' · '+br(b)+' = '+fmt(a)+'.';
+      return {q:'Bestimme die fehlende Zahl: □ : '+br(b)+' = '+fmt(q),unit:'',pre:'□ =',kind:'num',ans:a,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(a)};
+    }
+    const t1='Die fehlende Zahl ist der Teiler. Teile die erste Zahl durch das Ergebnis.';
+    const t2=fmt(a)+' : '+br(q)+' = '+fmt(b)+'.';
+    return {q:'Bestimme die fehlende Zahl: '+fmt(a)+' : □ = '+fmt(q),unit:'',pre:'□ =',kind:'num',ans:b,tips:[t1,t2],sol:t2+' Ergebnis: '+fmt(b)};
+  }
+  if(l===2){
+    const d=pick([0.2,0.4,0.5,0.8,0.25,1.5,2.5,0.05,0.04,0.1,1.2,0.3,0.6])*sign();
+    const q=pick([ri(2,12),ri(2,12),ri(1,50)/10,ri(1,30)/10])*sign();
+    const a=Math.round(q*d*1000)/1000;
+    if(a===0)return genDiv(2);
+    const dec=(String(Math.abs(d)).split('.')[1]||'').length,m=Math.pow(10,dec);
+    const a2=Math.round(a*m*1000)/1000,d2=Math.round(d*m*1000)/1000;
+    const same=(a<0)===(d<0);
+    const t1='Verschiebe bei beiden Zahlen das Komma gleich weit nach rechts, bis der Teiler eine ganze Zahl ist. Das Ergebnis ändert sich dabei nicht.';
+    const t2='Komma um '+dec+' Stelle'+(dec>1?'n':'')+' verschieben: '+fmtD(a2)+' : '+brD(d2)+'. '+(same?'Gleiche Vorzeichen, also Plus.':'Verschiedene Vorzeichen, also Minus.');
+    return {q:'Berechne: '+brD(a)+' : '+brD(d),unit:'',pre:'',kind:'num',ans:q,tips:[t1,t2],sol:t2+' Ergebnis: '+fmtD(q)};
+  }
+  const t=pick(['bb','bb','bz','zb','bd']);
+  function F3(n,d,ans,t1,t2,qs){
+    return {q:qs+' (Antwort als Bruch)',unit:'',pre:'',kind:'num',frac:true,exact:true,ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+frs(n,d)};
+  }
+  const t1k='Durch einen Bruch teilen heißt mit dem Kehrwert malnehmen. Der Kehrwert von a/b ist b/a, das Vorzeichen bleibt.';
+  if(t==='bb'){
+    let n1,d1,n2,d2;
+    do{n1=ri(1,7)*sign();d1=ri(2,9);n2=ri(1,7)*sign();d2=ri(2,9);}while(gcd(n1,d1)!==1||gcd(n2,d2)!==1);
+    const N=n1*d2,D=d1*n2;
+    const t2=fq(n1,d1)+' : '+fq(n2,d2)+' = '+fq(n1,d1)+' · '+fq(n2<0?-d2:d2,Math.abs(n2))+'. Kürze, wenn es geht.';
+    return F3(N,D,N/D,t1k,t2,'Berechne als Bruch: '+fq(n1,d1)+' : '+fq(n2,d2));
+  }
+  if(t==='bz'){
+    let d1,n1,z;do{d1=ri(2,9);n1=ri(1,8)*sign();z=ri(2,9)*sign();}while(gcd(n1,d1)!==1);
+    const t2=fq(n1,d1)+' : '+br(z)+' = '+fq(n1,d1)+' · '+(z<0?'('+kw(z)+')':kw(z))+'. Der Kehrwert von '+fmt(z)+' ist '+kw(z)+'.';
+    return F3(n1,d1*z,n1/(d1*z),t1k,t2,'Berechne als Bruch: '+fq(n1,d1)+' : '+br(z));
+  }
+  if(t==='zb'){
+    let z,n2,d2;do{z=ri(2,9)*sign();n2=ri(1,5)*sign();d2=ri(2,6);}while(gcd(n2,d2)!==1);
+    const t2=fmt(z)+' : '+fq(n2,d2)+' = '+fmt(z)+' · '+fq(n2<0?-d2:d2,Math.abs(n2))+'.';
+    return F3(z*d2,n2,z*d2/n2,t1k,t2,'Berechne: '+br(z)+' : '+fq(n2,d2));
+  }
+  const pr=pick([[1,2,0.5],[1,4,0.25],[3,4,0.75],[1,5,0.2],[3,5,0.6],[2,5,0.4]]),dc=pr[2]*sign()*ri(1,3);
+  const n2=pr[0],d2=pr[1];
+  const t2='Schreibe '+fmtD(pr[2])+' als Bruch: '+n2+'/'+d2+'. Dann mit dem Kehrwert malnehmen. Oder rechne beides als Dezimalzahl.';
+    const res=Math.round(dc/(n2/d2)*1e6)/1e6;
+  return {q:'Berechne: '+brD(dc)+' : '+n2+'/'+d2,unit:'',pre:'',kind:'num',frac:true,exact:false,ans:res,tips:['Wandle um: Entweder die Dezimalzahl in einen Bruch oder den Bruch in eine Dezimalzahl.',t2],sol:t2+' Ergebnis: '+fmtD(res)};
+}
+
+/* ---------- Mathe: Zuordnungen darstellen ---------- */
+const ZD_CTX=[
+ {up:true,t:function(a,b){return 'Ein Taxi berechnet '+b+' € Grundgebühr und '+a+' € für jeden Kilometer.';},xn:'km',yn:'€',ask:function(x){return 'Wie viel kostet eine Fahrt über '+x+' km?';},xw:'Kilometer',yw:'Preis in €',goal:function(y){return 'Eine Fahrt kostet '+y+' €. Wie viele Kilometer ist man gefahren?';}},
+ {up:true,t:function(a,b){return 'Ein Fahrradverleih verlangt '+b+' € Gebühr und '+a+' € für jede Stunde.';},xn:'Stunden',yn:'€',ask:function(x){return 'Wie viel kostet die Ausleihe für '+x+' Stunden?';},xw:'Stunden',yw:'Preis in €',goal:function(y){return 'Die Ausleihe kostet '+y+' €. Wie viele Stunden war das Fahrrad ausgeliehen?';}},
+ {up:true,t:function(a,b){return 'Ein Schwimmbad verlangt '+b+' € Eintritt. Jede Bahn mit Leihbrett kostet '+a+' € extra.';},xn:'Bahnen',yn:'€',ask:function(x){return 'Wie viel muss man für '+x+' Bahnen mit Leihbrett zahlen?';},xw:'Anzahl der Bahnen',yw:'Preis in €',goal:function(y){return 'Jemand zahlt insgesamt '+y+' €. Wie viele Bahnen hat er gebucht?';}},
+ {up:false,t:function(a,b){return 'Eine Kerze ist '+b+' cm hoch und brennt pro Stunde '+a+' cm ab.';},xn:'Stunden',yn:'cm',ask:function(x){return 'Wie hoch ist die Kerze nach '+x+' Stunden?';},xw:'Stunden',yw:'Höhe in cm',goal:function(){return 'Nach wie vielen Stunden ist die Kerze ganz abgebrannt?';}},
+ {up:false,t:function(a,b){return 'Ein Tank enthält '+b+' Liter Wasser und verliert pro Minute '+a+' Liter.';},xn:'Minuten',yn:'Liter',ask:function(x){return 'Wie viel Wasser ist nach '+x+' Minuten noch im Tank?';},xw:'Minuten',yw:'Wassermenge in Litern',goal:function(){return 'Nach wie vielen Minuten ist der Tank leer?';}}
+];
+function genZd(l,variant){
+  const c=pick(ZD_CTX);
+  let a,b,N;
+  if(c.up){a=ri(2,6);b=ri(3,20);}
+  else{a=ri(1,4);N=ri(5,9);b=a*N;}
+  const sa=c.up?a:-a;           // Änderung pro Schritt
+  const f=function(x){return b+sa*x;};
+  const formel=c.up?(a+' · x + '+b):(b+' − '+a+' · x');
+  if(!variant){
+    if(l===1)variant='val';
+    else if(l===2)variant=pick(['tab','graph']);
+    else variant=pick(['formel','inv']);
+  }
+  if(variant==='val'){
+    const x=c.up?ri(3,9):ri(1,N-1),ans=f(x);
+    const t1=c.up?'Rechne: Grundwert plus Änderung pro Schritt mal Anzahl. Hier '+b+' + '+a+' · '+x+'.':'Rechne: Anfangswert minus Abnahme pro Schritt mal Anzahl. Hier '+b+' − '+a+' · '+x+'.';
+    const t2=(c.up?a+' · '+x+' = '+(a*x)+'. Dann '+b+' + '+(a*x)+'.':a+' · '+x+' = '+(a*x)+'. Dann '+b+' − '+(a*x)+'.');
+    return {q:c.t(a,b)+' '+c.ask(x),unit:c.yn,pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+ans+' '+c.yn};
+  }
+  if(variant==='tab'){
+    const xs=[0,1,2,3],ys=xs.map(f),k=ri(6,10),ans=f(k);
+    const tab='x: '+xs.join(', ')+'  |  y: '+ys.map(fmt).join(', ');
+    const t1='Schau, wie sich y ändert, wenn x um 1 größer wird. Das ist in jedem Schritt gleich.';
+    const t2='Pro Schritt ändert sich y um '+fmt(sa)+'. Start bei x = 0 ist y = '+b+'. Dann '+b+' '+tm(sa*k)+' bei x = '+k+'.';
+    return {q:'Wertetabelle einer Zuordnung ('+c.xw+' → '+c.yw+'): '+tab+'. Welcher y-Wert gehört zu x = '+k+'?',unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:'Pro Schritt ändert sich y um '+fmt(sa)+'. Bei x = 0 ist y = '+b+'. Bei x = '+k+': '+b+' + '+br(sa)+' · '+k+' = '+fmt(ans)+'.'};
+  }
+  if(variant==='graph'){
+    const k=ri(2,4),x2=k,y2=f(k),x5=ri(6,9),ans=f(x5);
+    const t1='Die Punkte liegen auf einer Geraden. Berechne zuerst, um wie viel sich y pro 1 Schritt in x ändert.';
+    const t2='Von x = 0 bis x = '+x2+' ändert sich y um '+fmt(y2-b)+'. Das ist '+fmt(sa)+' pro Schritt. Dann von (0 | '+b+') bis x = '+x5+'.';
+    return {q:'Der Graph einer Zuordnung ist eine Gerade durch (0 | '+b+') und ('+x2+' | '+fmt(y2)+'). Welchen y-Wert hat er bei x = '+x5+'?',unit:'',pre:'',kind:'num',ans:ans,tips:[t1,t2],sol:t2+' Ergebnis: '+b+' + '+br(sa)+' · '+x5+' = '+fmt(ans)};
+  }
+  if(variant==='formel'){
+    const t1='Die Formel hat die Form y = Änderung pro Schritt · x + Startwert. Überlege, ob y wächst oder fällt.';
+    const t2='Startwert (bei x = 0): '+b+'. Änderung pro Schritt: '+fmt(sa)+'.';
+    return {q:c.t(a,b)+' Gib die Formel für y an ('+c.yw+'), wenn x für '+c.xw+' steht.',unit:'',pre:'y =',kind:'lin',ans:{a:sa,b:b},tips:[t1,t2],sol:t2+' Formel: y = '+linStr([[sa,1],[b,0]])};
+  }
+  // inv
+  if(c.up){
+    const x=ri(3,12),y=f(x);
+    const t1='Setze in die Formel y = '+a+' · x + '+b+' den Wert y = '+y+' ein.';
+    const t2=a+' · x + '+b+' = '+y+'. Zuerst '+b+' abziehen: '+a+' · x = '+(y-b)+'. Dann durch '+a+' teilen.';
+    return {q:c.t(a,b)+' '+c.goal(y),unit:c.xn,pre:'',kind:'num',ans:x,tips:[t1,t2],sol:t2+' Ergebnis: '+x+' '+c.xn};
+  }
+  const t1='Ganz abgebrannt oder leer heißt: y = 0. Setze das in y = '+b+' − '+a+' · x ein.';
+  const t2=b+' − '+a+' · x = 0, also '+a+' · x = '+b+'. Teile '+b+' durch '+a+'.';
+  return {q:c.t(a,b)+' '+c.goal(),unit:c.xn,pre:'',kind:'num',ans:N,tips:[t1,t2],sol:t2+' Ergebnis: '+N+' '+c.xn};
 }
 
 const TOPICS=[
   {id:'neg',name:'Negative Zahlen',sub:'Plus, Minus, Mal, Geteilt',gen:genNeg},
+  {id:'div',name:'Rationale Zahlen dividieren',sub:'Vorzeichen, Dezimalzahlen, Brüche',gen:genDiv},
+  {id:'zd',name:'Zuordnungen darstellen',sub:'Wertetabelle, Graph, Formel',gen:genZd},
   {id:'rv',name:'Rechenvorteile',sub:'Klammern, Ausklammern, Tricks',gen:genRv},
   {id:'proz',name:'Prozentrechnung',sub:'Prozentwert, Rabatt, Steuer',gen:genProz},
   {id:'gl',name:'Gleichungen',sub:'Finde das x',gen:genGl},
@@ -486,13 +680,15 @@ function parseNum(s){
   s=String(s).toLowerCase().replace(/\s+/g,'').replace(/[−–—]/g,'-');
   if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
   s=s.replace(',','.').replace(/^[a-z]=/,'').replace(/[a-z€°%]+$/g,'');
+  const fm=s.match(/^(-?\d+)\/(\d+)$/);
+  if(fm){if(+fm[2]===0)return null;return parseInt(fm[1],10)/parseInt(fm[2],10);}
   if(!/^-?\d+(\.\d+)?$/.test(s))return null;
   return parseFloat(s);
 }
-function checkNum(user,ans){
+function checkNum(user,ans,exact){
   const v=parseNum(user);
   if(v===null)return 'format';
-  return Math.abs(v-ans)<0.005?'ok':'wrong';
+  return Math.abs(v-ans)<(exact?1e-9:0.005)?'ok':'wrong';
 }
 function parseLin(s){
   s=String(s).toLowerCase().replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(/[*·]/g,'').replace(/,/g,'.').replace(/^[a-z]=/,'');
@@ -1477,14 +1673,15 @@ function vocabResult(){
 function mathList(){
   return topBar()+'<div class="stack"><div><h1>Mathe</h1><p class="muted">Bei jeder Aufgabe gibt es zwei Tipps. Die Aufgaben werden schwerer, wenn du sicher bist. Wenn du ein Thema nicht verstehst, lies zuerst die Erkl\u00E4rung.</p></div>'+
     '<div class="tiles">'+visibleTopics().map(function(t){return '<div class="tilebox"><button class="tile" data-a="mstart" data-t="'+t.id+'"><span class="t">'+t.name+'</span><span class="s">'+t.sub+'</span>'+pips(mstat(t.id).level)+'</button><button class="link" data-a="xopen" data-t="'+t.id+'">Erkl\u00E4rung lesen</button></div>';}).join('')+'</div>'+
-    '<button class="btn block" data-a="mstart" data-t="mix">Mix aus allen Themen</button></div>';
+    '<button class="btn block" data-a="mstart" data-t="mix">Mix aus allen Themen</button>'+
+    '<div class="card stack" style="gap:8px"><b>Probearbeit</b><p class="small muted" style="margin:0">15 Aufgaben wie in der Klassenarbeit: Dividieren, Rechenvorteile und Zuordnungen. Ohne Tipps, mit Note am Ende. Jedes Mal neue Zahlen.</p><button class="btn ghost block" data-a="pstart">Probearbeit starten</button></div></div>';
 }
 
 function mathSession(){
   const m=ui.ms,it=m.item;
   const tName=(TOPICS.find(function(t){return t.id===it.topicId;})||{}).name;
-  const showKeys=it.kind==='lin'||(typeof it.ans==='number'&&it.ans<0)||it.pre==='x =';
-  const keys=it.kind==='lin'?[MINUS,'+','x',',']:[MINUS,','];
+  const showKeys=it.kind==='lin'||it.frac||(typeof it.ans==='number'&&it.ans<0)||it.pre==='x =';
+  const keys=it.kind==='lin'?[MINUS,'+','x',',']:(it.frac?[MINUS,'/',',']:[MINUS,',']);
   let out='<div class="stack" style="gap:16px"><div class="row between"><button class="link" data-a="mend">✕ Beenden</button><span class="muted small">'+m.solved+' gelöst · '+m.pts+' Punkte</span></div>'+examLine(m.examId)+
     '<div class="card paper stack"><div class="row"><span class="badge">'+esc(tName)+'</span><span class="badge">Stufe '+it.level+'</span>'+(it.review?'<span class="badge">Wiederholung</span>':'')+'</div><div class="q"><span>'+esc(it.q)+'</span></div></div>';
   for(let i=0;i<m.tips;i++)out+='<div class="tip"><b>Tipp '+(i+1)+'.</b> '+esc(it.tips[i])+'</div>';
@@ -1631,7 +1828,7 @@ function examBlock(){
   }).join('');
 }
 function newEx(sj){
-  return {subj:sj,date:'',sets:sj==='math'?[]:state.sets.filter(st=>st.lang===sj).map(st=>st.id),topics:sj==='math'?['rv','neg']:[],err:''};
+  return {subj:sj,date:'',sets:sj==='math'?[]:state.sets.filter(st=>st.lang===sj).map(st=>st.id),topics:sj==='math'?['div','rv','zd','neg']:[],err:''};
 }
 function readEx(){
   const x=ui.ex;if(!x)return;
@@ -1684,6 +1881,45 @@ neg:{
  ],
  mistakes:['−5 − 3 ist −8 und nicht −2. Du startest bei −5 und gehst noch 3 Schritte nach links.','Bei „Minus mal Minus“ nicht das Plus vergessen: Das Ergebnis ist positiv.'],
  merke:'Gleiche Vorzeichen ergeben Plus, verschiedene ergeben Minus. Das gilt beim Malnehmen und beim Teilen.'
+},
+zd:{
+ intro:'Eine Zuordnung ordnet jedem Wert einer Größe genau einen Wert einer anderen Größe zu: jeder Strecke ihren Preis, jeder Zeit die Höhe der Kerze. Du kannst sie auf vier Arten zeigen: als Satz, als Wertetabelle, als Graph und als Formel.',
+ rules:[
+  {h:'Zuordnungsvorschrift',p:'So heißt die Beschreibung in Worten. Beispiel: Jeder Strecke in km wird der Preis in € zugeordnet. Preis = 4 € Grundgebühr + 2 € mal die Kilometer.'},
+  {h:'Wertetabelle',p:'Oben stehen die x-Werte, darunter die dazugehörigen y-Werte. In einer Tabelle für 0, 1, 2, 3 km mit den Preisen 4, 6, 8, 10 wächst y bei jedem Schritt um 2.'},
+  {h:'Graph',p:'Jedes Wertepaar (x | y) ist ein Punkt im Koordinatensystem. Erst der x-Wert nach rechts, dann der y-Wert nach oben. Wenn y bei jedem Schritt gleich viel wächst oder fällt, liegen die Punkte auf einer Geraden.'},
+  {h:'Formel',p:'y = Änderung pro Schritt · x + Startwert. Das Taxi: y = 2 · x + 4. Die Kerze (6 cm hoch, 1 cm pro Stunde): y = 6 − x. Fällt y, ist die Änderung negativ.'},
+  {h:'Wert berechnen',p:'Setze x in die Formel ein. Taxi bei 12 km: y = 2 · 12 + 4 = **28 €**.'},
+  {h:'Rückwärts rechnen',p:'Ist y bekannt, suchst du x. Taxi für 34 €: 2 · x + 4 = 34, also 2 · x = 30, also x = **15 km**. Zuerst den Startwert abziehen, dann durch die Änderung teilen.'},
+  {h:'Eindeutig',p:'Eine Zuordnung ist eindeutig, wenn jedem Ausgangswert genau ein Wert zugeordnet wird. Person → Körpergröße ist eindeutig. Körpergröße → Person ist es nicht, weil mehrere Personen gleich groß sein können.'}
+ ],
+ examples:[
+  {task:'Kerze: 6 cm hoch, brennt 1 cm pro Stunde. Wie hoch nach 4 Stunden?',steps:['Formel: y = 6 − x.','Setze x = 4 ein: 6 − 4.','Die Kerze ist nach 4 Stunden **2 cm** hoch.']},
+  {task:'Tabelle x: 0, 1, 2, 3 | y: 5, 8, 11, 14. Welcher y-Wert gehört zu x = 6?',steps:['y wächst pro Schritt um 3. Start bei x = 0 ist y = 5.','Formel: y = 3 · x + 5.','Bei x = 6: 3 · 6 + 5 = 18 + 5 = **23**.']},
+  {task:'Ein Tank hat 40 Liter und verliert 5 Liter pro Minute. Wann ist er leer?',steps:['Formel: y = 40 − 5 · x. Leer heißt y = 0.','40 − 5 · x = 0, also 5 · x = 40.','x = 40 : 5 = **8 Minuten**.']}
+ ],
+ mistakes:['Bei fallenden Zuordnungen die Änderung negativ schreiben: y = 6 − x und nicht y = 6 + x.','Den Startwert nicht vergessen. Er gehört zu x = 0.','Beim Rückwärtsrechnen zuerst den Startwert abziehen und erst dann teilen.'],
+ merke:'y = Änderung pro Schritt · x + Startwert. Die Wertetabelle zeigt die Änderung, der Graph ist eine Gerade, die Formel fasst alles zusammen.'
+},
+div:{
+ intro:'Beim Teilen rationaler Zahlen musst du dir nur zwei Dinge merken: Welches Vorzeichen hat das Ergebnis, und wie teile ich Dezimalzahlen und Brüche. Die Rechnung selbst läuft wie bei positiven Zahlen.',
+ rules:[
+  {h:'Das Vorzeichen bestimmen',p:'Gleiche Vorzeichen ergeben Plus, verschiedene ergeben Minus. (+) : (+) = +, (−) : (−) = +, (+) : (−) = −, (−) : (+) = −. Bestimme zuerst das Vorzeichen, teile dann die Beträge.'},
+  {h:'Ganze Zahlen',p:'(−81) : (−9) = **9**, denn 81 : 9 = 9 und die Vorzeichen sind gleich. (−44) : 4 = **−11**, denn die Vorzeichen sind verschieden. 0 geteilt durch eine Zahl ergibt immer 0. Durch 0 darfst du nie teilen.'},
+  {h:'Mehrere Zahlen',p:'Bei Ketten rechnest du von links nach rechts: 120 : (−4) : (−5) = (−30) : (−5) = **6**.'},
+  {h:'Dezimalzahlen',p:'Verschiebe bei beiden Zahlen das Komma gleich weit nach rechts, bis der Teiler eine ganze Zahl ist. (−1,6) : 0,2 = (−16) : 2 = **−8**. Das Ergebnis bleibt gleich, weil beide Zahlen mit derselben Zahl multipliziert werden.'},
+  {h:'Brüche: der Kehrwert',p:'Durch einen Bruch teilst du, indem du mit seinem Kehrwert malnimmst. Der Kehrwert von 3/4 ist 4/3, der von −2/5 ist −5/2. Das Vorzeichen bleibt beim Kehrwert gleich. (−2/9) : (−3/4) = (−2/9) · (−4/3) = 8/27.'},
+  {h:'Kürzen vor dem Malnehmen',p:'Kürze, bevor du multiplizierst. Das hält die Zahlen klein: 6/8 · 4/9 = (6 · 4) / (8 · 9). Kürzen mit 4 und 3 ergibt 1/3.'},
+  {h:'Ganze Zahl und Bruch',p:'Eine ganze Zahl hat den Nenner 1: 6 : (−2/3) = 6 · (−3/2) = **−9**. Ein Bruch geteilt durch eine ganze Zahl: (−3/4) : 6 = (−3/4) · 1/6 = **−1/8**.'},
+  {h:'Probe mit der Umkehraufgabe',p:'Zu jeder Division gehört eine Multiplikation: Aus (−24) : (−4) = 6 folgt 6 · (−4) = −24. Damit kontrollierst du dein Ergebnis und findest fehlende Zahlen.'}
+ ],
+ examples:[
+  {task:'(−225) : (−25)',steps:['Die Vorzeichen sind gleich, das Ergebnis ist positiv.','225 : 25 = 9.','Das Ergebnis ist **9**.']},
+  {task:'(−1,6) : 0,2',steps:['Verschiedene Vorzeichen, das Ergebnis ist negativ.','Verschiebe das Komma um 1 Stelle: (−16) : 2.','16 : 2 = 8, mit Minus **−8**.']},
+  {task:'(−2/9) : (−3/4)',steps:['Beide negativ, das Ergebnis ist positiv.','Teilen durch 3/4 heißt malnehmen mit 4/3: 2/9 · 4/3.','Zähler mal Zähler, Nenner mal Nenner: 8/27. Nichts zu kürzen, das Ergebnis ist **8/27**.']}
+ ],
+ mistakes:['Beim Kehrwert nicht den ersten Bruch umdrehen, sondern den Bruch, durch den du teilst.','Bei (−12) : (−3) nicht −4 schreiben. Minus durch Minus ergibt Plus: 4.','Beim Komma verschieben muss das Komma bei beiden Zahlen um gleich viele Stellen wandern.'],
+ merke:'Gleiche Vorzeichen ergeben Plus, verschiedene Minus. Durch einen Bruch teilst du, indem du mit dem Kehrwert malnimmst.'
 },
 rv:{
  intro:'Manche Rechnungen werden im Kopf viel leichter, wenn du die Reihenfolge änderst oder Klammern geschickt setzt. Die Zahlen bleiben gleich, nur dein Weg wird klüger. Wichtig: Das Vorzeichen gehört immer zu der Zahl, vor der es steht, und wandert mit.',
@@ -1824,9 +2060,73 @@ function vocabTips(){
     '<p><b>Fehlerkarten kommen oft wieder:</b> Das ist Absicht. Genau diese Wörter brauchen dich am meisten.</p></div></details>';
 }
 
+/* ---------- Probearbeit Mathe ---------- */
+function buildProbe(){
+  const plan=[['A','div',1],['A','div',1],['A','div',2],['A','div',2],['A','div',3],
+              ['B','rv',1],['B','rv',2],['B','rv',2],['B','rv',3],['B','rv',3],['B','rv',3],
+              ['C','zd',1,'val'],['C','zd',2],['C','zd',3,'formel'],['C','zd',3,'inv']];
+  const items=[],seen={};
+  plan.forEach(function(p){
+    const t=TOPICS.find(function(x){return x.id===p[1];});
+    let it,k=0;
+    do{it=t.gen(p[2],p[3]);k++;}while(seen[it.q]&&k<10);
+    seen[it.q]=1;it.part=p[0];it.topicId=p[1];
+    items.push(it);
+  });
+  return items;
+}
+const PART_NAME={A:'Teil A: Rationale Zahlen dividieren',B:'Teil B: Rechenvorteile nutzen',C:'Teil C: Zuordnungen'};
+function startProbe(){
+  ui.pr={items:buildProbe(),i:0,ans:[],start:Date.now(),msg:''};
+  view='psess';window.scrollTo(0,0);ui.focus=true;render();
+}
+function probeSession(){
+  const p=ui.pr,it=p.items[p.i],n=p.items.length;
+  const keys=it.kind==='lin'?[MINUS,'+','x',',']:[MINUS,'/',','];
+  return '<div class="stack" style="gap:16px"><div class="row between"><button class="link" data-a="pend">✕ Abbrechen</button><span class="muted small">Aufgabe '+(p.i+1)+' von '+n+'</span></div>'+
+    '<div class="card paper stack"><div class="row"><span class="badge">'+esc(PART_NAME[it.part])+'</span></div><div class="q"><span>'+esc(it.q)+'</span></div></div>'+
+    '<p class="small muted">Wie in der echten Arbeit: keine Tipps und keine Rückmeldung. Brüche schreibst du mit Schrägstrich, zum Beispiel '+MINUS+'3/4. Antworten am Ende, wenn du abgibst.</p>'+
+    '<div class="stack" style="gap:10px"><div class="ansrow">'+(it.pre?'<span class="pre">'+esc(it.pre)+'</span>':'')+'<input id="ans" class="input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Deine Antwort" value="'+esc(p.ans[p.i]||'')+'">'+(it.unit?'<span class="unit">'+esc(it.unit)+'</span>':'')+'</div>'+keysRow(keys)+'</div>'+
+    '<div class="row">'+(p.i>0?'<button class="btn ghost" data-a="pback">Zurück</button>':'')+'<button class="btn" style="flex:1" id="nextbtn" data-a="pnext">'+(p.i===n-1?'Abgeben':'Weiter')+'</button></div></div>';
+}
+function pSave(){const inp=$('ans');if(inp)ui.pr.ans[ui.pr.i]=inp.value.trim();}
+function pNext(){
+  const p=ui.pr;pSave();
+  if(p.i<p.items.length-1){p.i++;ui.focus=true;render();window.scrollTo(0,0);return;}
+  // abgeben
+  let ok=0;
+  p.res=p.items.map(function(it,i){
+    const v=p.ans[i]||'';
+    let r='leer';
+    if(v)r=(it.kind==='lin'?checkLin(v,it.ans):checkNum(v,it.ans,it.exact));
+    const good=r==='ok';
+    if(good)ok++;
+    return {it:it,v:v,ok:good};
+  });
+  p.score=ok;p.mins=Math.max(1,Math.round((Date.now()-p.start)/60000));
+  const pc=ok/p.items.length*100;
+  p.grade=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=25?5:6;
+  addPts(ok*3);save();
+  view='pres';window.scrollTo(0,0);render();
+}
+function probeResult(){
+  const p=ui.pr,n=p.items.length;
+  const msg=p.grade<=2?'Sehr gut. So kann die Arbeit kommen.':p.grade===3?'Solide. Schau dir die Fehler noch einmal an.':'Hier lohnt sich noch Üben. Nimm dir die falschen Aufgaben vor.';
+  let out=topBar()+'<div class="stack"><div><h1>Probearbeit</h1><p class="muted">'+p.score+' von '+n+' Aufgaben richtig · Zeit: '+p.mins+' Min. · ungefähre Note: <b>'+p.grade+'</b></p></div><div class="fb '+(p.grade<=3?'good':'info')+'">'+esc(msg)+'</div>';
+  ['A','B','C'].forEach(function(part){
+    out+='<h2 style="margin-top:6px">'+esc(PART_NAME[part])+'</h2>';
+    p.res.forEach(function(r,i){
+      if(r.it.part!==part)return;
+      out+='<div class="card stack" style="gap:6px"><div class="small muted">Aufgabe '+(i+1)+' · '+(r.ok?'richtig':'falsch')+'</div><div>'+esc(r.it.q)+'</div><div class="small">Deine Antwort: <b>'+(r.v?esc(r.v):'keine')+'</b></div>'+(r.ok?'':'<div class="fb info"><b>So geht es:</b> '+esc(r.it.sol)+'</div>')+'</div>';
+    });
+  });
+  out+='<button class="btn block" data-a="pagain">Noch eine Probearbeit mit neuen Zahlen</button><button class="btn ghost block" data-a="go" data-v="math">Zurück zu Mathe</button></div>';
+  return out;
+}
+
 /* ---------- Render ---------- */
 function render(){
-  const inSession=view==='vsess'||view==='vintro'||view==='msess'||view==='tsess'||view==='gsess';
+  const inSession=view==='vsess'||view==='vintro'||view==='msess'||view==='tsess'||view==='gsess'||view==='psess';
   let html='';
   if(view==='home')html=home();
   else if(view==='vocab')html=vocabList();
@@ -1837,6 +2137,8 @@ function render(){
   else if(view==='vres')html=vocabResult();
   else if(view==='math')html=mathList();
   else if(view==='msess')html=mathSession();
+  else if(view==='psess')html=probeSession();
+  else if(view==='pres')html=probeResult();
   else if(view==='settings')html=settings();
   else if(view==='topics')html=topicsView();
   else if(view==='backup')html=backupView();
@@ -1854,7 +2156,7 @@ function render(){
   else if(view==='tres')html=testResult();
   root.innerHTML=html;
   navEl.hidden=inSession;
-  const tab=(view==='home'||view==='settings'||view==='topics'||view==='exams'||view==='backup'||view==='sync'||view==='badges'||view==='week')?'home':(view==='math'||view==='msess'||view==='explain')?'math':(view==='gram'||view==='gtopic'||view==='gsess'||view==='gres')?'gram':'vocab';
+  const tab=(view==='home'||view==='settings'||view==='topics'||view==='exams'||view==='backup'||view==='sync'||view==='badges'||view==='week')?'home':(view==='math'||view==='msess'||view==='explain'||view==='psess'||view==='pres')?'math':(view==='gram'||view==='gtopic'||view==='gsess'||view==='gres')?'gram':'vocab';
   navEl.innerHTML='<div class="in">'+[['home','Start'],['vocab','Vokabeln'],['gram','Grammatik'],['math','Mathe']].map(function(x){return '<button data-a="go" data-v="'+x[0]+'"'+(tab===x[0]?' aria-current="page"':'')+'>'+x[1]+'</button>';}).join('')+'</div>';
   const inp=$('ans');
   if(inp&&ui.focus){inp.focus();const l=inp.value.length;try{inp.setSelectionRange(l,l);}catch(e){}}
@@ -1999,8 +2301,8 @@ function mCheck(){
   const m=ui.ms,it=m.item,val=$('ans').value.trim();
   m.keep=val;
   if(!val){m.msg='Trage erst deine Antwort ein.';ui.focus=true;render();return;}
-  const r=it.kind==='lin'?checkLin(val,it.ans):checkNum(val,it.ans);
-  if(r==='format'){m.msg=it.kind==='lin'?'So schreibst du das Ergebnis: 4x + 2. Wenn keine Zahl übrig bleibt, nur 4x.':'Schreibe nur eine Zahl, zum Beispiel 12, '+MINUS+'3 oder 4,5.';ui.focus=true;render();return;}
+  const r=it.kind==='lin'?checkLin(val,it.ans):checkNum(val,it.ans,it.exact);
+  if(r==='format'){m.msg=it.kind==='lin'?'So schreibst du das Ergebnis: 4x + 2. Wenn keine Zahl übrig bleibt, nur 4x.':(it.frac?'Schreibe den Bruch mit Schrägstrich, zum Beispiel '+MINUS+'2/3, oder eine Zahl wie 4,5.':'Schreibe nur eine Zahl, zum Beispiel 12, '+MINUS+'3 oder 4,5.');ui.focus=true;render();return;}
   if(r==='notsimple'){m.msg='Fasse noch weiter zusammen. Am Ende steht nur ein Term mit x und eine Zahl da.';ui.focus=true;render();return;}
   m.attempts++;
   if(r==='ok'){
@@ -2135,6 +2437,10 @@ document.addEventListener('click',function(ev){
       break;}
     case 'vend':go(ui.vs&&ui.vs.examId?'home':'vocab');break;
     case 'mstart':startMath(t.dataset.t);break;
+    case 'pstart':case 'pagain':startProbe();break;
+    case 'pnext':pNext();break;
+    case 'pback':pSave();ui.pr.i--;ui.focus=true;render();break;
+    case 'pend':go('math');break;
     case 'mcheck':mCheck();break;
     case 'mtip':if(ui.ms.tips<2){ui.ms.keep=$('ans').value;ui.ms.tips++;ui.focus=true;render();}break;
     case 'msol':ui.ms.keep='';mSol();break;
@@ -2222,6 +2528,8 @@ document.addEventListener('keydown',function(ev){
   }else if(view==='vsess'){
     const vs=ui.vs;
     if(vs.phase==='ask'&&ev.target.id==='ans'){ev.preventDefault();vCheck();}
+  }else if(view==='psess'){
+    if(ev.target.id==='ans'){ev.preventDefault();pNext();}
   }else if(view==='msess'){
     if(ui.ms.phase==='ask'&&ev.target.id==='ans'){ev.preventDefault();mCheck();}
   }else if(view==='gsess'){
